@@ -27,6 +27,41 @@ age = StringVar()
 lbl_logo = Label(root,image=logo)
 lbl_logo.place(x=10,y=520,width=350,height=450)'''
 
+
+#======= Table frame =======
+tree_frame = Frame(root,bg="white")
+tree_frame.place(x=365,y=3,width=940,height=510)
+style = ttk.Style()
+style.configure("mystyle.Treeview",font=("Calibri",12),rowheight=50)
+style.configure("mystyle.Treeview.Heading",font=("Calibri",12))
+tv = ttk.Treeview(tree_frame,columns=(1,2,3,4,5,6,7,8),style="mystyle.Treeview")
+#ID
+tv.heading("1",text="ID")
+tv.column("1",width="40")
+#name
+tv.heading("2",text="Name")
+tv.column("2",width="140")
+#age
+tv.heading("3",text="Age")
+tv.column("3",width="50")
+
+#job
+tv.heading("4",text="Job")
+tv.column("4",width="120")
+#Email
+tv.heading("5",text="Email")
+tv.column("5",width="150")
+#Gender
+tv.heading("6",text="Gender")
+tv.column("6",width="90")
+#Phone
+tv.heading("7",text="Phone")
+tv.column("7",width="150")
+
+#Address
+tv.heading("8",text="Address")
+tv.column("8",width="190")
+
 #====== Entries Frame ======
 entries_frame = Frame(root, bg="#505A39")#أداة تقسم البرنامج
 entries_frame.place(x=1,y=1,width=360,height=510)
@@ -83,6 +118,7 @@ def hide():
 
 def show():
     root.geometry("1310x515+10+10")
+
 btn_hide = Button(entries_frame,text="Hide",bg="red",fg="white",cursor="hand2",command=hide)
 btn_hide.place(x=270,y=15)
 
@@ -108,20 +144,44 @@ def displayAll():
     for row in mydb.fetch():
         tv.insert("",END,values=row)
 
+
+def clear():
+     name.set("")
+     age.set("")
+     job.set("")
+     email.set("")
+     gender.set("")
+     phone.set("")
+     EnterAddress.delete(1.0,END)
 def add_employee():
     if EnterName.get() == "" or EnterAge.get() == "" or EnterEmail.get() == "" or EnterPhone.get() == "" or SelectGender.get() == "" or EnterAddress.get(1.0,END) == "" or EnterJob.get() == "":
         messagebox.showerror("Error","Please fill all the entries")
         return
-    mydb.insert(
-        EnterName.get(),
-        EnterAge.get(),
-        EnterJob.get(),
-        EnterEmail.get(),
-        SelectGender.get(),
-        EnterPhone.get(),
-        EnterAddress.get(1.0,END))
+    mydb.insert(EnterName.get(),EnterAge.get(),EnterJob.get(),EnterEmail.get(),SelectGender.get(),EnterPhone.get(),EnterAddress.get(1.0,END))
     messagebox.showinfo("Success","New employee added")
+    clear()
+    displayAll()
+def delete():
+    selected_row = tv.focus()
+    data = tv.item(selected_row)
+    global row
+    row = data["values"]
+    mydb.remove(row[0])
+    clear()
+    displayAll()
 
+def update():
+    selected_row = tv.focus()
+    data = tv.item(selected_row)
+    global row
+    row = data["values"]
+    if EnterName.get() == "" or EnterAge.get() == "" or EnterEmail.get() == "" or EnterPhone.get() == "" or SelectGender.get() == "" or EnterAddress.get(1.0,END) == "" or EnterJob.get() == "":
+        messagebox.showerror("Error","Please fill all the entries")
+        return
+    mydb.update(row[0],EnterName.get(),EnterAge.get(),EnterJob.get(),EnterEmail.get(),SelectGender.get(),EnterPhone.get(),EnterAddress.get(1.0,END))
+    messagebox.showinfo("Success","The employee data is updated")
+    clear()
+    displayAll()
 #====== Buttons ======
 Btn_Frame = Frame(entries_frame,bg="#505A39")
 Btn_Frame.place(x=10,y=380,width=256,height=85)
@@ -130,55 +190,21 @@ btnAdd = Button(Btn_Frame,text="Add Details",cursor="hand2",width=14,height=1,fo
 btnAdd.place(x=4,y=5)
 
 #Update
-btnUpdate = Button(Btn_Frame,text="Update Details",cursor="hand2",width=14,height=1,font=("Calibri",12),fg="white",bg="#37479e",bd=1)
+btnUpdate = Button(Btn_Frame,text="Update Details",cursor="hand2",width=14,height=1,font=("Calibri",12),fg="white",bg="#37479e",bd=1,command=update)
 btnUpdate.place(x=4,y=50)
 
 #Delete
-btnDelete = Button(Btn_Frame,text="Delete Employee",cursor="hand2",width=14,height=1,font=("Calibri",12),fg="white",bg="#c0581b",bd=1)
+btnDelete = Button(Btn_Frame,text="Delete Employee",cursor="hand2",width=14,height=1,font=("Calibri",12),fg="white",bg="#c0581b",bd=1,command=delete)
 btnDelete.place(x=130,y=5)
 
 #Clear
-btnClear = Button(Btn_Frame,text="Clear Details",cursor="hand2",width=14,height=1,font=("Calibri",12),fg="white",bg="#9b8111",bd=1)
+btnClear = Button(Btn_Frame,text="Clear Details",cursor="hand2",width=14,height=1,font=("Calibri",12),fg="white",bg="#9b8111",bd=1,command=clear)
 btnClear.place(x=130,y=50)
 
 
-#======= Table frame =======
-tree_frame = Frame(root,bg="white")
-tree_frame.place(x=365,y=3,width=940,height=510)
-style = ttk.Style()
-style.configure("mystyle.Treeview",font=("Calibri",12),rowheight=50)
-style.configure("mystyle.Treeview.Heading",font=("Calibri",12))
-tv = ttk.Treeview(tree_frame,columns=(1,2,3,4,5,6,7,8),style="mystyle.Treeview")
-#ID
-tv.heading("1",text="ID")
-tv.column("1",width="40")
-#name
-tv.heading("2",text="Name")
-tv.column("2",width="140")
-#age
-tv.heading("3",text="Age")
-tv.column("3",width="50")
-
-#job
-tv.heading("4",text="Job")
-tv.column("4",width="120")
-#Email
-tv.heading("5",text="Email")
-tv.column("5",width="150")
-#Gender
-tv.heading("6",text="Gender")
-tv.column("6",width="90")
-#Phone
-tv.heading("7",text="Phone")
-tv.column("7",width="150")
-
-#Address
-tv.heading("8",text="Address")
-tv.column("8",width="190")
-
 tv["show"] = "headings"#لإحتوائهم في البرنامج بشكل مرتب
 
-tv.pack()#للإظهار فوق
-
+tv.bind("<ButtonRelease-1>",getData)
+tv.place(x=1,y=1,width=940,height=510)
 displayAll()
 root.mainloop()

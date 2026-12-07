@@ -9,9 +9,9 @@ class DataBase:
         id integer Primary Key,
         name text,
         age text,
-        gender text,
         job text,
         email text,
+        gender text,
         phone text,
         address text
         )
@@ -29,7 +29,7 @@ class DataBase:
         self.cur.execute("Select * from employees")
         rows = self.cur.fetchall()
         return rows
-    def remove(self):
+    def remove(self,id):
         self.cur.execute("delete from employees where id=?",(id,))
         self.con.commit
     def update(self,id,name,age,job,email,gender,phone,address):

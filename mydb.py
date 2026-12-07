@@ -31,7 +31,7 @@ class DataBase:
         return rows
     def remove(self,id):
         self.cur.execute("delete from employees where id=?",(id,))
-        self.con.commit
+        self.con.commit()
     def update(self,id,name,age,job,email,gender,phone,address):
         self.cur.execute("update employees set name=?,age=?,job=?,email=?,gender=?,phone=?,address=? where id = ?",(name,age,job,email,gender,phone,address,id))
         self.con.commit()

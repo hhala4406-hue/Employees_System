@@ -62,6 +62,10 @@ tv.column("7",width="150")
 tv.heading("8",text="Address")
 tv.column("8",width="190")
 
+for col in ("1","2","3","4","5","6","7","8"):
+    tv.heading(col, anchor="center")
+    tv.column(col, anchor="center")
+
 #====== Entries Frame ======
 entries_frame = Frame(root, bg="#505A39")#أداة تقسم البرنامج
 entries_frame.place(x=1,y=1,width=360,height=510)
